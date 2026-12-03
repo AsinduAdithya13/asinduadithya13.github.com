@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Portfolio — Web, App &amp; Automation</title>
+  <meta name="description" content="Developer portfolio showcasing full-stack web apps, Android tools, WebGL2 visuals, and Python automation projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Animated Background Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-dot"></span>
+        <span id="nav-brand">devlab.lk</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-sm btn-primary">Let's Build</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span id="availability-text">Available for Part-Time Projects</span>
+          </div>
+
+          <p class="hero-kicker">
+            Hi, I'm <strong id="hero-name">Your Name</strong> &mdash; <span id="hero-location">Sri Lanka</span>
+          </p>
+
+          <h1 class="hero-title" id="hero-headline">
+            Building fast web apps, Android tools &amp; smart automation.
+          </h1>
+
+          <div class="type-row">
+            <span class="type-prefix">&gt;_</span>
+            <span class="type-text" id="rotating-specialty">Full-Stack Web Apps</span>
+            <span class="type-cursor"></span>
+          </div>
+
+          <p class="hero-subtext" id="hero-subtext">
+            Self-taught developer crafting practical full-stack web apps, offline-first QR systems, WebGL2 visuals, and Python automation tools.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a id="hero-fiverr-btn" href="https://www.fiverr.com/asinduadithy540" target="_blank" rel="noopener" class="btn btn-fiverr">
+              <span>Order on Fiverr</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+            <a id="hero-github-btn" href="https://github.com" target="_blank" rel="noopener" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Dev Terminal Card -->
+        <div class="hero-card reveal">
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title" id="terminal-title">developer@devlab ~ /overview</span>
+            </div>
+            <div class="terminal-body">
+              <div class="term-line"><span class="prompt">$</span> <span class="cmd">whoami --details</span></div>
+              <div class="term-block">
+                <div><span class="key">name</span>: <span class="val accent" id="term-name">"Your Name"</span></div>
+                <div><span class="key">focus</span>: <span class="val">"Web Apps, Android, Python &amp; IT"</span></div>
+                <div><span class="key">location</span>: <span class="val" id="term-location">"Sri Lanka"</span></div>
+                <div><span class="key">shipped</span>: <span class="val green" id="term-count">"5 Real-World Projects"</span></div>
+              </div>
+
+              <div class="term-line"><span class="prompt">$</span> <span class="cmd">ls ./highlights</span></div>
+              <div class="term-pills">
+                <span class="mini-pill">SmartClass QR + APK</span>
+                <span class="mini-pill">WebGL2 Cyber HUD</span>
+                <span class="mini-pill">Beat-Sync Video AI</span>
+                <span class="mini-pill">Win11 Optimizer</span>
+              </div>
+
+              <div class="stat-strip">
+                <div class="stat-box">
+                  <strong id="stat-projects">5+</strong>
+                  <span>Shipped Apps</span>
+                </div>
+                <div class="stat-box">
+                  <strong>100%</strong>
+                  <span>Offline-First</span>
+                </div>
+                <div class="stat-box">
+                  <strong>Fast</strong>
+                  <span>Turnaround</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-tag">Featured Work</span>
+            <h2 class="section-title">Real Projects I've Built</h2>
+            <p class="section-desc">
+              Practical software built to solve real problems — click any project to explore its features and architecture.
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web &amp; Android</button>
+            <button class="filter-btn" data-filter="desktop">Desktop &amp; IT</button>
+            <button class="filter-btn" data-filter="python">Python</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated dynamically from profile.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-tag">Tech Stack</span>
+            <h2 class="section-title">Tools &amp; Technologies</h2>
+            <p class="section-desc">
+              Hands-on stack used across web apps, mobile builds, visual engines, and desktop automation.
+            </p>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-icon cyan">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Web &amp; Mobile</h3>
+            <p>Responsive web apps, installable PWAs, QR systems, and native Android APK packaging.</p>
+            <div class="chip-wrap">
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">PWA</span>
+              <span class="chip">Android APK</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            </div>
+            <h3>Backend &amp; Automation</h3>
+            <p>Lightweight local/cloud servers, SQLite databases, HTTPS networking, and automated workflows.</p>
+            <div class="chip-wrap">
+              <span class="chip">Python</span>
+              <span class="chip">SQLite</span>
+              <span class="chip">REST / HTTP</span>
+              <span class="chip">Local HTTPS</span>
+              <span class="chip">CLI Tools</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3>Graphics &amp; Media</h3>
+            <p>60fps HTML5 Canvas games, WebGL2 shader visuals, audio beat detection, and video pipelines.</p>
+            <div class="chip-wrap">
+              <span class="chip">WebGL2</span>
+              <span class="chip">HTML5 Canvas</span>
+              <span class="chip">OpenCV</span>
+              <span class="chip">MoviePy</span>
+              <span class="chip">Librosa</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            </div>
+            <h3>IT &amp; Systems</h3>
+            <p>Windows troubleshooting, PowerShell scripting, Rainmeter HUD engineering, and Git workflows.</p>
+            <div class="chip-wrap">
+              <span class="chip">PowerShell</span>
+              <span class="chip">Batch</span>
+              <span class="chip">Git &amp; GitHub</span>
+              <span class="chip">Rainmeter</span>
+              <span class="chip">PC Tuning</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-tag">What I Can Build For You</span>
+            <h2 class="section-title">Practical Digital Solutions</h2>
+            <p class="section-desc">
+              Need a fast website, class/shop tool, or custom automation? Clean builds with zero bloat.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+          <!-- Populated dynamically from profile.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-info">
+            <span class="section-tag">Get In Touch</span>
+            <h2 class="section-title">Have a project or idea?</h2>
+            <p class="section-desc">
+              Send a quick message about what you want to build — websites, QR systems, tools, or collaborations.
+            </p>
+
+            <div class="contact-cards" id="contact-cards">
+              <!-- Populated from profile.js -->
+            </div>
+
+            <div class="social-row" id="social-row">
+              <!-- Populated from profile.js -->
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <h3>Quick Project Brief</h3>
+            <p class="form-hint">Generates a formatted project brief you can paste directly into Fiverr or Discord.</p>
+
+            <label class="field">
+              <span>Your Name</span>
+              <input type="text" id="cf-name" placeholder="e.g. Nimal / Cafe Owner" required />
+            </label>
+
+            <label class="field">
+              <span>Project Type</span>
+              <select id="cf-type">
+                <option value="Business Website / QR Menu">Business Website / QR Menu</option>
+                <option value="Tuition / Shop Management App">Tuition / Shop Management App</option>
+                <option value="Custom Python / Automation Tool">Custom Python / Automation Tool</option>
+                <option value="Gaming Website / Overlay / Tool">Gaming Website / Overlay / Tool</option>
+                <option value="Collaboration / Other">Collaboration / Other</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Short Details</span>
+              <textarea id="cf-msg" rows="4" placeholder="Tell me briefly what you need..." required></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="cf-submit-btn">Copy &amp; Order on Fiverr</button>
+              <button type="button" class="btn btn-outline" id="copy-brief-btn">Copy Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="footer-year">2026</span> <strong id="footer-name">Your Name</strong>. Built with clean HTML, CSS &amp; JS.</p>
+      <a href="#top" class="back-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      <div class="modal-meta">
+        <span class="badge" id="modal-category">Category</span>
+        <span class="modal-status" id="modal-status">Status</span>
+      </div>
+      <h2 id="modal-title">Project Title</h2>
+      <p class="modal-tagline" id="modal-tagline"></p>
+      <p class="modal-summary" id="modal-summary"></p>
+
+      <div class="modal-section">
+        <h4>Key Highlights</h4>
+        <ul class="modal-list" id="modal-highlights"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h4>Tech Stack</h4>
+        <div class="chip-wrap" id="modal-tech"></div>
+      </div>
+
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./profile.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
